@@ -1,42 +1,73 @@
 
+/* =========================================
+   WishIN Bloom — Elegant Christmas Hero
+   ========================================= */
+
 .hero {
-  padding: 4rem 0;
-  background: linear-gradient(135deg, var(--blush-beige) 0%, var(--dusty-rose-light) 80%, var(--dusty-rose-light) 100%);
-  min-height: 70vh;
+  padding: 2.5rem 0;
+
+  /* Christmas background with soft ivory overlay */
+  background-color: #FCFAF7;
+  background-image:
+    linear-gradient(
+      rgba(252, 250, 247, 0.78),
+      rgba(252, 250, 247, 0.78)
+    ),
+    url('/images/background/christmas-hero.png');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  min-height: 0;
   display: flex;
   align-items: center;
 }
 
+/* =========================================
+   Main Two-Column Layout
+   ========================================= */
+
 .hero-content {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
   align-items: center;
+
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 2rem;
 }
 
+/* =========================================
+   Text Section
+   ========================================= */
+
 .hero-text {
+  position: relative;
   z-index: 2;
+  min-width: 0;
 }
 
 .hero-branding {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 1.25rem;
 }
 
 .brand-name {
-  font-size: 4.5rem;
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
   font-weight: 700;
   color: var(--soft-teal);
-  line-height: 1.1;
+
+  line-height: 1.15;
   margin-bottom: 0.5rem;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
 }
 
 .brand-slogan {
-  font-size: 1.5rem;
+  font-size: 1.15rem;
   color: var(--warm-taupe-dark);
   font-style: italic;
   font-weight: 400;
@@ -44,66 +75,101 @@
 }
 
 .hero-description {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   color: var(--warm-taupe-dark);
   line-height: 1.6;
-  margin-bottom: 2rem;
+  margin-bottom: 0;
   text-align: center;
 }
+
+/* =========================================
+   Slideshow Section
+   ========================================= */
+
+.hero-slideshow {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+/* =========================================
+   Optional Buttons
+   ========================================= */
 
 .hero-buttons {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
   justify-content: center;
+  margin-top: 1.25rem;
 }
 
-.hero-slideshow {
-  position: relative;
-  z-index: 1;
+.hero-highlight {
+  display: inline-block;
+  margin-top: 0.5rem;
+
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #B84A62;
 }
 
-/* Responsive design */
+/* =========================================
+   Tablet
+   ========================================= */
+
 @media (max-width: 968px) {
-  .hero-content {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-    text-align: center;
-  }
-  
-  .brand-name {
-    font-size: 3rem;
-  }
-  
-  .brand-slogan {
-    font-size: 1.1rem;
-  }
-}
-
-@media (max-width: 768px) {
   .hero {
     padding: 2rem 0;
   }
-  
+
   .hero-content {
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
+    max-width: 650px;
+    text-align: center;
+  }
+
+  .brand-name {
+    font-size: 2.75rem;
+  }
+
+  .brand-slogan {
+    font-size: 1.1rem;
+  }
+}
+
+/* =========================================
+   Mobile
+   ========================================= */
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 1.75rem 0;
+    background-position: center;
+  }
+
+  .hero-content {
+    gap: 1.5rem;
     padding: 0 1rem;
   }
-  
+
   .brand-name {
-    font-size: 2.5rem;
+    font-size: 2.25rem;
   }
-  
+
   .brand-slogan {
     font-size: 1rem;
   }
-  
+
   .hero-description {
-    font-size: 1.1rem;
-  }
-  
-  .hero-buttons {
-    justify-content: center;
+    font-size: 1rem;
+    line-height: 1.5;
   }
 }
 
@@ -111,47 +177,18 @@
   .brand-name {
     font-size: 2rem;
   }
-  
+
   .brand-slogan {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
   }
-  
+
   .hero-buttons {
     flex-direction: column;
     align-items: center;
   }
-  
-  .btn {
+
+  .hero-buttons .btn {
     width: 100%;
     max-width: 250px;
   }
 }
-.hero-slideshow {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 100%;
-  overflow: hidden;
-}
-
-.hero-slideshow img {
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-  display: block;
-}
-
-.hero-description {
-  font-size: 1.3rem;
-  line-height: 1.6;
-}
-
-.hero-highlight {
-  font-size: 1.5rem;
-  font-weight: 800;
-  display: inline-block;
-  margin-top: 0.5rem;
-  color: #B84A62; /* highlight color */
-}
-
-

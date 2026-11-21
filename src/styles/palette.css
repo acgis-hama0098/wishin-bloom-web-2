@@ -1,30 +1,64 @@
 
 :root {
-  --dusty-rose: #D4A5A5;
-  --soft-teal: #70A9A1;
-  --warm-taupe: #BFA6A0;
-  --blush-beige: #ecddcf;
-  --charcoal-gray: #4B4B4B;
-  
-  /* Additional shades for better design flexibility */
-  --dusty-rose-light: #E2C2C2;
-  --dusty-rose-dark: #C68E8E;
-  --soft-teal-light: #8BB7B0;
-  --soft-teal-dark: #5A8B84;
-  --warm-taupe-light: #CDB8B2;
-  --warm-taupe-dark: #A8918B;
-  --blush-beige-light: #F7E5D4;
-  --blush-beige-dark: #f6e6da;
-  --charcoal-gray-light: #6B6B6B;
-  --charcoal-gray-dark: #2B2B2B;
-  
-  /* Text colors */
+  /* ==========================================
+     WishIN Bloom — Warm Ivory & Sage Palette
+     ========================================== */
+
+  /* Primary brand colors */
+  --dusty-rose: #A6B7A2;
+  --soft-teal: #3F6258;
+  --warm-taupe: #B8A99A;
+  --blush-beige: #FAF7F0;
+  --charcoal-gray: #34483E;
+
+  /* ==========================================
+     Additional shades
+     ========================================== */
+
+  /* Sage */
+  --dusty-rose-light: #E4EBE1;
+  --dusty-rose-dark: #849B80;
+
+  /* Forest green */
+  --soft-teal-light: #66867A;
+  --soft-teal-dark: #304D45;
+
+  /* Warm neutral */
+  --warm-taupe-light: #D8CFC3;
+  --warm-taupe-dark: #625D53;
+
+  /* Ivory and linen */
+  --blush-beige-light: #FFFCF7;
+  --blush-beige-dark: #E9E5DA;
+
+  /* Dark green neutrals */
+  --charcoal-gray-light: #617268;
+  --charcoal-gray-dark: #263B32;
+
+  /* ==========================================
+     Text colors
+     ========================================== */
+
   --text-primary: var(--charcoal-gray);
   --text-secondary: var(--warm-taupe-dark);
   --text-light: #FFFFFF;
-  
-  /* Background colors */
-  --bg-primary: #FFFFFF;
-  --bg-secondary: var(--blush-beige);
-  --bg-accent: var(--dusty-rose-light);
+
+  /* ==========================================
+     Background colors
+     ========================================== */
+
+  --bg-primary: #FAF7F0;
+  --bg-secondary: #E9E5DA;
+  --bg-accent: #E4EBE1;
+
+  /* ==========================================
+     Boutique accents
+     ========================================== */
+
+  --sage: #A6B7A2;
+  --sage-light: #E4EBE1;
+  --forest-green: #3F6258;
+  --champagne-gold: #C9AD83;
+  --ivory: #FAF7F0;
+  --linen: #E9E5DA;
 }

@@ -1,153 +1,212 @@
 
+/* ==========================================
+   WishIN Bloom — Elegant Compact Carousel
+   ========================================== */
+
 .slideshow {
   position: relative;
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
-  border-radius: 12px;
+
+  background-color: #F3F0EA;
+  border: 1px solid #E7E1D8;
+  border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  background-color: var(--blush-beige);
+  box-shadow: none;
 }
+
+/* ==========================================
+   Image Gallery
+   ========================================== */
 
 .slide-container {
   position: relative;
   width: 100%;
-  height: 400px;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
 }
 
 .slides {
   display: flex;
+  width: 100%;
   height: 100%;
-  transition: transform 0.5s ease-in-out;
+  transition: transform 0.8s ease-in-out;
 }
 
 .slide {
-  min-width: 100%;
+  flex: 0 0 100%;
+  min-width: 0;
   height: 100%;
-  position: relative;
 }
 
 .slide img {
+  display: block;
   width: 100%;
   height: 100%;
+
+  /* Show the complete image without cropping */
   object-fit: contain;
-  display: block;
+  object-position: center;
+
+  background-color: #F3F0EA;
 }
 
-.slide-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  background-color: var(--dusty-rose-light);
-  color: var(--charcoal-gray);
-}
+/* ==========================================
+   Navigation Arrows
+   ========================================== */
 
 .slide-control {
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
-  background-color: rgba(255, 255, 255, 0.9);
-  border: none;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  font-size: 1.5rem;
-  color: var(--charcoal-gray);
-  cursor: pointer;
+  z-index: 2;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
-  z-index: 2;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-}
 
-.slide-control:hover {
-  background-color: var(--soft-teal);
-  color: white;
-  transform: translateY(-50%) scale(1.1);
+  width: 32px;
+  height: 32px;
+  padding: 0;
+
+  transform: translateY(-50%);
+
+  background-color: rgba(252, 250, 247, 0.9);
+  border: 1px solid #E7E1D8;
+  border-radius: 50%;
+
+  color: #273D35;
+  font-size: 1.4rem;
+  font-weight: 300;
+  line-height: 1;
+
+  box-shadow: 0 2px 8px rgba(39, 61, 53, 0.07);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .slide-control.prev {
-  left: 1rem;
+  left: 12px;
 }
 
 .slide-control.next {
-  right: 1rem;
+  right: 12px;
 }
 
+.slide-control:hover {
+  background-color: #FCFAF7;
+  border-color: #C7AE83;
+  color: #273D35;
+  transform: translateY(-50%);
+}
+
+/* ==========================================
+   Slide Indicators
+   ========================================== */
+
 .slide-indicators {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 1rem;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.1), transparent);
   position: absolute;
-  bottom: 0;
+  bottom: 12px;
   left: 0;
   right: 0;
+  z-index: 2;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+
+  padding: 0;
+  background: none;
 }
 
 .indicator {
-  width: 12px;
-  height: 12px;
+  width: 7px;
+  height: 7px;
+  padding: 0;
+
+  border: 1px solid #FCFAF7;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.7);
-  background-color: transparent;
+
+  background-color: rgba(39, 61, 53, 0.35);
+
   cursor: pointer;
-  transition: all 0.3s ease;
+
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .indicator.active {
-  background-color: var(--dusty-rose);
-  border-color: var(--dusty-rose);
+  background-color: #FCFAF7;
+  border-color: #273D35;
+  transform: scale(1.15);
 }
 
 .indicator:hover:not(.active) {
-  background-color: rgba(255, 255, 255, 0.5);
-  border-color: rgba(255, 255, 255, 0.9);
+  background-color: #C7AE83;
+  border-color: #C7AE83;
 }
+
+/* ==========================================
+   Accessibility
+   ========================================== */
+
+.slide-control:focus-visible,
+.indicator:focus-visible {
+  outline: 2px solid #C7AE83;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   Empty Gallery
+   ========================================== */
 
 .no-images {
-  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 220px;
+  color: #625D53;
 }
 
-/* Mobile responsiveness */
+/* ==========================================
+   Tablet & Mobile
+   ========================================== */
+
 @media (max-width: 768px) {
   .slide-container {
-    height: 250px;
+    aspect-ratio: 4 / 3;
   }
-  
+
   .slide-control {
-    width: 40px;
-    height: 40px;
-    font-size: 1.2rem;
+    width: 30px;
+    height: 30px;
+    font-size: 1.25rem;
   }
-  
+
   .slide-control.prev {
-    left: 0.5rem;
+    left: 8px;
   }
-  
+
   .slide-control.next {
-    right: 0.5rem;
+    right: 8px;
   }
-  
-  .indicator {
-    width: 10px;
-    height: 10px;
-  }
-}
 
-@media (max-width: 480px) {
-  .slide-container {
-    height: 200px;
-  }
-  
   .slide-indicators {
-    padding: 0.5rem;
+    bottom: 8px;
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .slides,
+  .slide-control,
+  .indicator {
+    transition: none;
+  }
+}

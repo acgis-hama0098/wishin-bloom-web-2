@@ -18,59 +18,74 @@ const Slideshow: React.FC<SlideshowProps> = ({
   showIndicators = true
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   const nextSlide = () => {
-    setCurrentIndex((prevIndex) => 
-      prevIndex === images.length - 1 ? 0 : prevIndex + 1
+    setCurrentIndex((prev) =>
+      (prev + 1) % images.length
     );
   };
 
   const prevSlide = () => {
-    setCurrentIndex((prevIndex) => 
-      prevIndex === 0 ? images.length - 1 : prevIndex - 1
+    setCurrentIndex((prev) =>
+      (prev - 1 + images.length) % images.length
     );
   };
 
-  const goToSlide = (index: number) => {
-    setCurrentIndex(index);
-  };
+  useEffect(() => {
+    if (!autoPlay || isPaused || images.length <= 1) {
+      return;
+    }
+
+    const interval = window.setInterval(() => {
+      setCurrentIndex((prev) =>
+        (prev + 1) % images.length
+      );
+    }, autoPlayInterval);
+
+    return () => window.clearInterval(interval);
+  }, [autoPlay, autoPlayInterval, images.length, isPaused]);
 
   useEffect(() => {
-    if (!autoPlay || images.length <= 1) return;
+    setCurrentIndex((prev) =>
+      images.length === 0 ? 0 : Math.min(prev, images.length - 1)
+    );
+  }, [images.length]);
 
-    const interval = setInterval(nextSlide, autoPlayInterval);
-    return () => clearInterval(interval);
-  }, [autoPlay, autoPlayInterval, images.length, nextSlide]);
-
-  if (!images || images.length === 0) {
+  if (images.length === 0) {
     return (
       <div className="slideshow no-images">
-        <div className="slide-placeholder">
-          <p>No images available</p>
-        </div>
+        <p>No images available</p>
       </div>
     );
   }
 
   return (
-    <div className="slideshow">
+    <div
+      className="slideshow"
+      aria-label="WishIN Bloom product gallery"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setIsPaused(false);
+        }
+      }}
+    >
       <div className="slide-container">
-        <div 
+        <div
           className="slides"
-          style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+          style={{
+            transform: `translateX(-${currentIndex * 100}%)`
+          }}
         >
           {images.map((image, index) => (
-            <div 
-              key={index} 
-              className="slide"
-            >
-              <img 
-                src={image} 
-                alt={`Slide ${index + 1}`}
-                onError={(e) => {
-                  const target = e.target as HTMLImageElement;
-                  target.src = `https://images.unsplash.com/photo-1649972904349-6e44c42644a7?w=800&h=600&fit=crop&auto=format`;
-                }}
+            <div className="slide" key={`${image}-${index}`}>
+              <img
+                src={image}
+                alt={`WishIN Bloom gallery image ${index + 1}`}
+                loading={index === 0 ? 'eager' : 'lazy'}
               />
             </div>
           ))}
@@ -78,19 +93,22 @@ const Slideshow: React.FC<SlideshowProps> = ({
 
         {showControls && images.length > 1 && (
           <>
-            <button 
+            <button
+              type="button"
               className="slide-control prev"
               onClick={prevSlide}
-              aria-label="Previous slide"
+              aria-label="Previous image"
             >
-              ‹
+              &#8249;
             </button>
-            <button 
+
+            <button
+              type="button"
               className="slide-control next"
               onClick={nextSlide}
-              aria-label="Next slide"
+              aria-label="Next image"
             >
-              ›
+              &#8250;
             </button>
           </>
         )}
@@ -100,10 +118,14 @@ const Slideshow: React.FC<SlideshowProps> = ({
         <div className="slide-indicators">
           {images.map((_, index) => (
             <button
+              type="button"
               key={index}
-              className={`indicator ${index === currentIndex ? 'active' : ''}`}
-              onClick={() => goToSlide(index)}
-              aria-label={`Go to slide ${index + 1}`}
+              className={`indicator ${
+                index === currentIndex ? 'active' : ''
+              }`}
+              onClick={() => setCurrentIndex(index)}
+              aria-label={`Show image ${index + 1}`}
+              aria-current={index === currentIndex ? 'true' : undefined}
             />
           ))}
         </div>
