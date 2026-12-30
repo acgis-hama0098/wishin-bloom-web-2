@@ -2,8 +2,14 @@
 import React from 'react';
 import Slideshow from './Slideshow';
 import './Hero.css';
+import NewYearCountdown from './NewYearCountdown';
 
 const Hero: React.FC = () => {
+    const showNewYear = true;
+
+  if (showNewYear) {
+    return <NewYearCountdown />;
+  }
   const heroImages = [
   '/images/home/slide1.jpg',
   '/images/home/slide2.jpg',

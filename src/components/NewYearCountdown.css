@@ -1,0 +1,392 @@
+
+/* ========================================
+   WISHIN BLOOM - NEW YEAR 2027
+   Champagne Gold & Signature Green
+   ======================================== */
+
+.new-year-countdown {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 600px;
+  padding: 40px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  background: radial-gradient(
+    ellipse at center,
+    #fffdf7 0%,
+    #f8f0df 45%,
+    #e9ddc6 100%
+  );
+
+  color: #3d6054;
+  box-sizing: border-box;
+}
+
+/* Main content */
+
+.ny-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 950px;
+}
+
+/* WishIN Bloom brand */
+
+.ny-brand {
+  font-family: Georgia, serif;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #3d6054;
+  margin: 0 0 20px;
+}
+
+/* Countdown subtitle */
+
+.ny-subtitle {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: #92703b;
+  margin: 0;
+}
+
+/* Metallic gold 2027 */
+
+.ny-year {
+  font-family: Georgia, serif;
+  font-size: clamp(80px, 12vw, 150px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 15px 0 20px;
+
+  background: linear-gradient(
+    180deg,
+    #e8c982 0%,
+    #c59b4b 30%,
+    #96702b 65%,
+    #d9b66b 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  filter: drop-shadow(
+    0 4px 15px rgba(197, 171, 117, 0.35)
+  );
+}
+
+/* Countdown layout */
+
+.ny-timer {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 600px;
+  margin: 0 auto 25px;
+}
+
+/* Individual countdown boxes */
+
+.ny-time-box {
+  background: rgba(255, 252, 245, 0.85);
+  border: 1px solid #c5ab75;
+  border-radius: 12px;
+  padding: 16px 8px;
+
+  box-shadow:
+    0 4px 20px rgba(181, 154, 101, 0.15),
+    inset 0 0 15px rgba(255, 255, 255, 0.5);
+
+  backdrop-filter: blur(5px);
+}
+
+/* Bold countdown numbers */
+
+.ny-time-box strong {
+  display: block;
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: #3d6054;
+}
+
+/* Days, hours, minutes and seconds */
+
+.ny-time-box span {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #92703b;
+  margin-top: 10px;
+}
+
+/* New Year headline */
+
+.ny-content h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(23px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #3d6054;
+  margin: 20px 0 16px;
+}
+
+/* Thank-you message */
+
+.ny-message {
+  max-width: 750px;
+  margin: 0 auto 15px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: #62635a;
+}
+
+/* WishIN Bloom signature */
+
+.ny-signature {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-style: italic;
+  font-weight: 700;
+  color: #3d6054;
+  margin: 10px 0 0;
+}
+
+/* ========================================
+   ANIMATED GOLDEN SPARKLES
+   ======================================== */
+
+.ny-fireworks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ny-fireworks span {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c5a052;
+
+  box-shadow:
+    0 0 8px #d4af37,
+    0 0 18px rgba(212, 175, 55, 0.6);
+
+  opacity: 0;
+  animation: ny-sparkle 4s ease-in-out infinite;
+}
+
+.ny-fireworks span:nth-child(1) {
+  top: 12%;
+  left: 7%;
+  animation-delay: 0s;
+}
+
+.ny-fireworks span:nth-child(2) {
+  top: 25%;
+  left: 15%;
+  animation-delay: 0.7s;
+}
+
+.ny-fireworks span:nth-child(3) {
+  top: 45%;
+  left: 5%;
+  animation-delay: 1.4s;
+}
+
+.ny-fireworks span:nth-child(4) {
+  top: 65%;
+  left: 12%;
+  animation-delay: 2s;
+}
+
+.ny-fireworks span:nth-child(5) {
+  top: 85%;
+  left: 6%;
+  animation-delay: 0.4s;
+}
+
+.ny-fireworks span:nth-child(6) {
+  top: 10%;
+  left: 90%;
+  animation-delay: 1.2s;
+}
+
+.ny-fireworks span:nth-child(7) {
+  top: 30%;
+  left: 84%;
+  animation-delay: 2.3s;
+}
+
+.ny-fireworks span:nth-child(8) {
+  top: 50%;
+  left: 95%;
+  animation-delay: 0.8s;
+}
+
+.ny-fireworks span:nth-child(9) {
+  top: 70%;
+  left: 88%;
+  animation-delay: 1.7s;
+}
+
+.ny-fireworks span:nth-child(10) {
+  top: 90%;
+  left: 94%;
+  animation-delay: 2.8s;
+}
+
+.ny-fireworks span:nth-child(11) {
+  top: 8%;
+  left: 30%;
+  animation-delay: 1.6s;
+}
+
+.ny-fireworks span:nth-child(12) {
+  top: 92%;
+  left: 72%;
+  animation-delay: 0.5s;
+}
+
+.ny-fireworks span:nth-child(13) {
+  top: 18%;
+  left: 75%;
+  animation-delay: 2.5s;
+}
+
+.ny-fireworks span:nth-child(14) {
+  top: 78%;
+  left: 25%;
+  animation-delay: 1.1s;
+}
+
+.ny-fireworks span:nth-child(15) {
+  top: 38%;
+  left: 20%;
+  animation-delay: 3s;
+}
+
+.ny-fireworks span:nth-child(16) {
+  top: 58%;
+  left: 80%;
+  animation-delay: 1.9s;
+}
+
+@keyframes ny-sparkle {
+  0%, 100% {
+    opacity: 0.1;
+    transform: scale(0.6);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.5);
+  }
+}
+
+/* ========================================
+   TABLET VERSION
+   ======================================== */
+
+@media (max-width: 900px) {
+  .new-year-countdown {
+    min-height: 550px;
+    padding: 40px 20px;
+  }
+
+  .ny-year {
+    font-size: clamp(85px, 16vw, 140px);
+  }
+
+  .ny-timer {
+    max-width: 550px;
+  }
+
+  .ny-message {
+    font-size: 17px;
+  }
+}
+
+/* ========================================
+   MOBILE VERSION
+   ======================================== */
+
+@media (max-width: 600px) {
+  .new-year-countdown {
+    min-height: auto;
+    padding: 35px 15px;
+  }
+
+  .ny-brand {
+    font-size: 23px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+  }
+
+  .ny-subtitle {
+    font-size: 11px;
+    letter-spacing: 3px;
+  }
+
+  .ny-year {
+    font-size: clamp(75px, 22vw, 115px);
+    margin: 15px 0 20px;
+  }
+
+  .ny-timer {
+    gap: 7px;
+    margin-bottom: 22px;
+  }
+
+  .ny-time-box {
+    padding: 14px 4px;
+    border-radius: 9px;
+  }
+
+  .ny-time-box strong {
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  .ny-time-box span {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+
+  .ny-content h2 {
+    font-size: 25px;
+    font-weight: 700;
+  }
+
+  .ny-message {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .ny-signature {
+    font-size: 18px;
+  }
+}
+
+/* Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .ny-fireworks span {
+    animation: none;
+    opacity: 0.3;
+  }
+}

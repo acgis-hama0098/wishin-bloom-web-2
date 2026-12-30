@@ -1,6 +1,6 @@
-
 /* ==========================================
-   WishIN Bloom - Elegant Occasions Dropdown
+   WishIN Bloom - Signature Green & Gold
+   Occasions Dropdown
    ========================================== */
 
 .occasion-dropdown {
@@ -8,36 +8,63 @@
 }
 
 /* Occasions navigation button */
+
 .dropdown-trigger {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 16px;
+  padding: 10px 12px;
+
   background: transparent;
   border: none;
-  border-radius: 8px;
+  border-radius: 0;
 
   font-family: inherit;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  color: #315F57;
+  color: #FFF8E9;
 
   cursor: pointer;
-  transition: background-color 0.25s ease,
-              color 0.25s ease;
+  transition: color 0.25s ease;
 }
+
+/* Elegant gold underline */
+
+.dropdown-trigger::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 12px;
+  right: 12px;
+
+  height: 2px;
+  background-color: #E5C88D;
+
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+/* Hover and open state */
 
 .dropdown-trigger:hover,
 .dropdown-trigger[aria-expanded="true"] {
-  background-color: #E9C7C8;
-  color: #315F57;
+  background: transparent;
+  color: #E5C88D;
+}
+
+.dropdown-trigger:hover::after,
+.dropdown-trigger[aria-expanded="true"]::after {
+  transform: scaleX(1);
 }
 
 /* Dropdown arrow */
+
 .dropdown-arrow {
   font-size: 0.7rem;
-  color: #315F57;
+  color: inherit;
   transition: transform 0.25s ease;
 }
 
@@ -45,7 +72,10 @@
   transform: rotate(180deg);
 }
 
-/* Dropdown panel */
+/* ==========================================
+   Dropdown Panel
+   ========================================== */
+
 .dropdown-menu {
   position: absolute;
   top: calc(100% + 8px);
@@ -56,10 +86,10 @@
   max-width: calc(100vw - 24px);
 
   background-color: #FFFCF7;
-  border: 1px solid #E8D7C5;
+  border: 1px solid #C7AE83;
   border-radius: 12px;
 
-  box-shadow: 0 10px 28px rgba(70, 60, 50, 0.12);
+  box-shadow: 0 10px 28px rgba(39, 61, 53, 0.18);
 
   z-index: 1100;
 
@@ -74,6 +104,7 @@
 }
 
 /* Open dropdown */
+
 .dropdown-menu.open {
   opacity: 1;
   visibility: visible;
@@ -82,16 +113,18 @@
 }
 
 /* Scrollable list */
+
 .dropdown-content {
   padding: 8px;
   max-height: min(350px, 60vh);
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: #D8B9B8 #FFFCF7;
+  scrollbar-color: #C7AE83 #FFFCF7;
 }
 
 /* Individual occasion links */
+
 .dropdown-item {
   display: block;
   width: 100%;
@@ -104,7 +137,7 @@
   color: #315F57;
   font-family: inherit;
   font-size: 0.95rem;
-  font-weight: 500;
+  font-weight: 600;
   text-align: left;
 
   cursor: pointer;
@@ -112,19 +145,30 @@
               color 0.2s ease;
 }
 
+/* Champagne gold hover */
+
 .dropdown-item:hover,
 .dropdown-item:focus-visible {
-  background-color: #F1DEDC;
-  color: #315F57;
+  background-color: #F2E7D2;
+  color: #273D35;
 }
 
-.dropdown-item:focus-visible,
-.dropdown-trigger:focus-visible {
+/* Keyboard accessibility */
+
+.dropdown-item:focus-visible {
   outline: 2px solid #315F57;
   outline-offset: 2px;
 }
 
-/* Mobile layout */
+.dropdown-trigger:focus-visible {
+  outline: 2px solid #E5C88D;
+  outline-offset: 4px;
+}
+
+/* ==========================================
+   Mobile Layout
+   ========================================== */
+
 @media (max-width: 768px) {
   .occasion-dropdown {
     width: 100%;
@@ -133,6 +177,11 @@
   .dropdown-trigger {
     width: 100%;
     padding: 12px;
+  }
+
+  .dropdown-trigger::after {
+    left: 35%;
+    right: 35%;
   }
 
   .dropdown-menu {
@@ -165,5 +214,19 @@
 
   .dropdown-item {
     text-align: center;
+  }
+}
+
+/* ==========================================
+   Reduced Motion
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .dropdown-trigger,
+  .dropdown-trigger::after,
+  .dropdown-arrow,
+  .dropdown-menu,
+  .dropdown-item {
+    transition: none;
   }
 }
